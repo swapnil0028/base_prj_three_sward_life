@@ -5,7 +5,7 @@ const LINKS = [
   { href: '#chronicle', label: 'Chronicle' },
   { href: '#armory-3d', label: '3D Forge' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#forge-oath', label: 'Oath' },
+  { href: '#oath', label: 'Oath' },
 ];
 
 export const Navbar = memo(function Navbar({ theme, onThemeChange, onNavigate }) {
@@ -21,10 +21,11 @@ export const Navbar = memo(function Navbar({ theme, onThemeChange, onNavigate })
     <header className="navbar">
       <div className="container navbar__inner">
         <a href="#top" className="navbar__brand" onClick={(e) => handleLink(e, '#top')}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2L14.5 14H9.5L12 2Z" fill="var(--accent)" />
-            <rect x="7" y="14" width="10" height="2" rx="1" fill="var(--accent-2)" />
-            <rect x="11" y="16" width="2" height="6" rx="1" fill="currentColor" />
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M23.5 3.5 19 20l-3 3L13 20 23.5 3.5Z" fill="var(--accent)" stroke="var(--accent-2)" strokeWidth="1" strokeLinejoin="round" />
+            <path d="m13 20 3 3-2.5 2.5-3-3L13 20Z" fill="var(--accent-2)" />
+            <path d="m9 22 5 5M11.5 19.5l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="m12 27-1.5 1.5" stroke="var(--accent-2)" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
           <span>BLADELORE</span>
         </a>

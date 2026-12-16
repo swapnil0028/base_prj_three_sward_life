@@ -295,3 +295,18 @@
   justify-content: center;
   margin-bottom: 1rem;
 }
+
+.book-sheet.is-active .book-page--front > div:first-child { animation: pageReveal .48s var(--ease-out) both; }
+@keyframes pageReveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.book-mobile-card .page-title { margin-top: .6rem; }
+.book-mobile-card .page-legend { margin-top: 1rem; }
+
+@media (max-width: 768px) {
+  .book-section { min-height: auto; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
+  .book-stage { display: none; }
+  .book-mobile-card { min-height: 560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-sheet, .book-cover, .book-3d { transition: none !important; }
+}

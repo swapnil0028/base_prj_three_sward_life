@@ -1,1 +1,1 @@
-# base_prj_three_sward_life
+BLADELORE is an interactive single page storybook about six legendary swords and the original heroes who wield them. Explore each sword’s lore through a three dimensional flipping book, view procedural sword models, and browse the armory gallery. The site also features smooth scrolling, chapter navigation, animated details, a custom sword cursor, and Ember, Frost, and Void color themes.

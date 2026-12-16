@@ -1,7 +1,7 @@
 export const SWORDS = [
   {
     id: 'katana',
-    name: 'Kagero',
+    name: 'Katana',
     type: 'Katana',
     element: 'Ember',
     accent: '#ff6b2b',
@@ -15,7 +15,7 @@ export const SWORDS = [
   },
   {
     id: 'claymore',
-    name: 'Stormcleaver',
+    name: 'Claymore',
     type: 'Claymore',
     element: 'Tempest',
     accent: '#4ea8ff',
@@ -29,7 +29,7 @@ export const SWORDS = [
   },
   {
     id: 'rapier',
-    name: 'Vespera',
+    name: 'Rapier',
     type: 'Rapier',
     element: 'Starlight',
     accent: '#c084fc',
@@ -43,7 +43,7 @@ export const SWORDS = [
   },
   {
     id: 'scimitar',
-    name: 'Duneveil',
+    name: 'Scimitar',
     type: 'Scimitar',
     element: 'Mirage',
     accent: '#f59e0b',
@@ -57,7 +57,7 @@ export const SWORDS = [
   },
   {
     id: 'gladius',
-    name: 'Solstice',
+    name: 'Gladius',
     type: 'Gladius',
     element: 'Radiant',
     accent: '#fb7185',
@@ -71,7 +71,7 @@ export const SWORDS = [
   },
   {
     id: 'falchion',
-    name: 'Grimfang',
+    name: 'Falchion',
     type: 'Falchion',
     element: 'Void',
     accent: '#22f2ff',

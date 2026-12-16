@@ -20,6 +20,7 @@ export const Cursor = memo(function Cursor() {
     let my = -100;
     let angle = -0.78;
     let scale = 1;
+    let visible = false;
     let rafId = 0;
 
     const resize = () => {
@@ -36,10 +37,13 @@ export const Cursor = memo(function Cursor() {
       }
       mx = e.clientX;
       my = e.clientY;
-      points.push({ x: mx, y: my, life: 1 });
-      if (points.length > 20) points.shift();
+      visible = true;
+      if (Math.hypot(dx, dy) > 2) {
+        points.push({ x: mx, y: my, life: 1 });
+        if (points.length > 20) points.shift();
+      }
 
-      const target = e.target;
+      const target = document.elementFromPoint(mx, my);
       if (target?.closest?.('[data-book-page="true"]')) {
         setHoverMode('book');
         scale = 1.25;
@@ -53,6 +57,10 @@ export const Cursor = memo(function Cursor() {
     };
 
     const onDown = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      visible = true;
+      points.push({ x: mx, y: my, life: 1 });
       const count = 8;
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
@@ -74,7 +82,7 @@ export const Cursor = memo(function Cursor() {
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1];
         const p1 = points[i];
-        p0.life -= 0.055;
+        p0.life -= 0.075;
         if (p0.life <= 0) continue;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
@@ -104,6 +112,7 @@ export const Cursor = memo(function Cursor() {
 
       if (tipRef.current) {
         tipRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) rotate(${angle}rad) scale(${scale})`;
+        tipRef.current.style.opacity = visible ? '1' : '0';
       }
 
       rafId = requestAnimationFrame(tick);
@@ -129,7 +138,7 @@ export const Cursor = memo(function Cursor() {
     <>
       <canvas ref={canvasRef} className="magic-cursor-canvas" aria-hidden="true" />
       <div ref={tipRef} className="magic-cursor-tip" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" style={{ transform: 'translate(-4px, -12px)' }}>
+        <svg width="30" height="30" viewBox="0 0 24 24" style={{ transform: 'translate(-12px, -12px)' }}>
           <path d="M2 12L21 8L15 12L21 16L2 12Z" fill="var(--accent)" stroke="#fff" strokeWidth="1" />
         </svg>
         {hoverMode === 'book' && <span className="magic-cursor-label">FLIP</span>}
